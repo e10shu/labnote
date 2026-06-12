@@ -1,0 +1,30 @@
+[package]
+name = "labnote"
+version = "0.1.0"
+description = "Local-first electronic lab notebook for experiments, products, NMR images and yield tracking."
+authors = ["eto shu"]
+license = "MIT"
+repository = ""
+edition = "2021"
+
+[lib]
+name = "labnote_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.38", features = ["bundled"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+# Pin time to avoid E0119 trait-conflict errors from newer transitive time releases.
+time = "=0.3.36"
+dirs = "6"
+base64 = "0.22"
+mime_guess = "2"
+zip = "0.6"
